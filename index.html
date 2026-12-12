@@ -79,8 +79,8 @@ select,input,textarea{border-color:var(--b);border-radius:10px}
 .ring circle{stroke-width:5}
 .trk{stroke:var(--b)}
 #fill{fill:var(--roast);stroke:none;transition:r .5s linear}
-.ov .tm{font-size:4rem;font-weight:400;letter-spacing:-.02em;color:var(--t)}
-.ov .ph{font-size:1.05rem;font-style:italic;color:var(--t)}
+.ov .tm{font-size:3.3rem;font-weight:400;letter-spacing:-.02em;color:var(--t)}
+.ov .ph{font-size:.95rem;font-style:italic;color:var(--t);max-width:62%;line-height:1.2}
 .ins{background:none;border:none;font-size:1.2rem;font-style:italic;font-weight:400;min-height:88px;padding:0 6px}
 body{padding-bottom:110px}
 .rb .v{font-size:1.45rem;white-space:nowrap}
@@ -131,7 +131,7 @@ details[open].card summary{margin-bottom:14px}
 
 <div id="view-timer" class="view"><div class="card">
 <h2 id="timer-title">Cronómetro</h2>
-<div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="90"/><path d="M168.8 87C184 85 184 115 168.8 113" transform="rotate(30 100 100)" style="fill:none;stroke:var(--t);stroke-width:6;stroke-linecap:round;opacity:.85"/><circle cx="100" cy="100" r="70" style="fill:none;stroke:var(--t);stroke-width:3;opacity:.85"/><circle id="fill" cx="100" cy="100" r="0"/><circle class="prg" id="bar" cx="100" cy="100" r="90"/></svg>
+<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" style="fill:var(--c);stroke:none"/><circle class="trk" cx="100" cy="100" r="90"/><path d="M155 95H167a5 5 0 0 1 0 10H155Z" transform="rotate(70 100 100)" style="fill:var(--t);stroke:none;opacity:.9"/><circle cx="100" cy="100" r="56" style="fill:none;stroke:var(--t);stroke-width:3;opacity:.9"/><circle id="fill" cx="100" cy="100" r="0"/><circle class="prg" id="bar" cx="100" cy="100" r="90"/></svg>
 <div class="ov"><div class="tm" id="tdisp">00:00</div><div class="ph" id="tphase">Listo</div></div></div>
 <div id="dots"></div><div class="ins" id="tins">Elegí una receta en la calculadora y tocá “Iniciar extracción”.</div>
 <div class="ctl"><button class="btn" id="btn-sp">Iniciar</button><button class="btn sec" id="btn-reset">Reiniciar</button><button class="btn sec" id="btn-next">Siguiente</button></div>
@@ -262,7 +262,7 @@ function show(){
  const done=total>0&&sec>=total;
  $('tdisp').textContent=done?'00:00':fmt(Math.max(0,s.end-sec));
  $('tphase').textContent=done?'Finalizado':s.name;
- const pr=total?Math.min(sec/total,1):0;$('bar').style.strokeDashoffset=565.5*(1-pr);$('fill').style.r=(67*pr)+'px';$('dots').innerHTML=steps.map((x,k)=>`<i class="${k<i?'dn':k===i&&!done?'on':done?'dn':''}"></i>`).join('');
+ const pr=total?Math.min(sec/total,1):0;$('bar').style.strokeDashoffset=565.5*(1-pr);$('fill').style.r=(53*pr)+'px';$('dots').innerHTML=steps.map((x,k)=>`<i class="${k<i?'dn':k===i&&!done?'on':done?'dn':''}"></i>`).join('');
  if(done){$('tins').textContent=finalNote();return}
  const water=s.portion>0?` Agua: ${s.portion} ml (acumulado ${s.target} ml).`:'';
  const nx=steps[i+1];$('tins').textContent=s.instruction+water+(nx&&nx.duration>0?` Después: ${nx.name}.`:'');
