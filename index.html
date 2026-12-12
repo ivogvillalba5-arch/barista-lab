@@ -82,6 +82,23 @@ select,input,textarea{border-color:var(--b);border-radius:10px}
 .ov .tm{font-size:4rem;font-weight:400;letter-spacing:-.02em;color:var(--t)}
 .ov .ph{font-size:1.05rem;font-style:italic;color:var(--t)}
 .ins{background:none;border:none;font-size:1.2rem;font-style:italic;font-weight:400;min-height:88px;padding:0 6px}
+body{padding-bottom:110px}
+.rb .v{font-size:1.45rem;white-space:nowrap}
+.mcards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none}
+.mcards::-webkit-scrollbar{display:none}
+.mc{flex:0 0 142px;scroll-snap-align:center;text-align:left;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px;color:var(--t);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.mc b{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.05rem}
+.mc span{font-size:.8rem;color:var(--m)}
+.mc.on{border-color:var(--p);background:#14281f}.mc.on span{color:var(--p)}
+details.card summary{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;cursor:pointer;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:'+';float:right;color:var(--p)}
+details[open].card summary::after{content:'–'}
+details[open].card summary{margin-bottom:14px}
+#dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px;min-height:8px}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--b)}
+#dots i.dn{background:var(--roast)}#dots i.on{background:var(--p);width:22px;border-radius:4px}
+.rep{margin-top:10px;padding:8px 0}
 @media (prefers-reduced-motion:reduce){#fill{transition:none}}
 </style>
 </head>
@@ -96,11 +113,12 @@ select,input,textarea{border-color:var(--b);border-radius:10px}
 
 <div id="view-calc" class="view active">
 <div class="card"><h2>Método de extracción</h2>
-<select id="method-select"></select><div id="standard-desc" class="info"></div></div>
+<div id="mcards" class="mcards"></div><select id="method-select" hidden></select><div id="standard-desc" class="info"></div></div>
+<details class="card"><summary>Tu café · opcional</summary><div class="g"><label for="b-name">Café (opcional)</label><input id="b-name" placeholder="Ej. Etiopía Guji, tostador"></div><div class="row"><div class="g" style="flex:1"><label for="b-roast">Tueste</label><select id="b-roast"><option value="">—</option><option>Claro</option><option>Medio</option><option>Oscuro</option></select></div><div class="g" style="flex:1"><label for="b-proc">Proceso</label><select id="b-proc"><option value="">—</option><option>Lavado</option><option>Natural</option><option>Honey</option><option>Anaeróbico</option><option>Otro</option></select></div></div></details>
 <div class="card"><h2>Calculadora</h2>
 <div class="g"><label for="calc-mode">Calcular por</label>
 <select id="calc-mode"><option value="cups">Tazas</option><option value="coffee">Gramos de café</option><option value="water">Mililitros de agua</option></select></div>
-<div class="g" id="g-cups"><label for="input-cups">Cantidad de tazas</label><div class="row"><input type="number" id="input-cups" value="1" min="1" max="10"><span class="badge">Tazas (200 ml)</span></div></div>
+<div class="g" id="g-cups"><label for="input-cups">Cantidad de tazas</label><div class="row"><input type="number" id="input-cups" value="1" min="1" max="10"><span class="badge" id="cup-badge">Tazas (200 ml)</span></div></div>
 <div class="g" id="g-coffee" hidden><label for="input-coffee">Gramos de café</label><div class="row"><input type="number" id="input-coffee" value="15" min="1" max="200" step="0.5"><span class="badge">g</span></div></div>
 <div class="g" id="g-water" hidden><label for="input-water">Mililitros de agua</label><div class="row"><input type="number" id="input-water" value="250" min="10" max="3000" step="10"><span class="badge">ml</span></div></div>
 <div class="g"><label for="input-ratio">Ratio café : agua</label><div class="row"><input type="number" id="input-ratio" value="15" min="1" max="30" step="0.5"><span class="badge" id="ratio-display">1 : 15</span></div></div>
@@ -113,9 +131,9 @@ select,input,textarea{border-color:var(--b);border-radius:10px}
 
 <div id="view-timer" class="view"><div class="card">
 <h2 id="timer-title">Cronómetro</h2>
-<div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80" style="fill:none;stroke:var(--line);stroke-width:1.5"/><circle id="fill" cx="100" cy="100" r="8"/><circle class="prg" id="bar" cx="100" cy="100" r="90"/></svg>
+<div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="90"/><path d="M168.8 87C184 85 184 115 168.8 113" transform="rotate(30 100 100)" style="fill:none;stroke:var(--t);stroke-width:6;stroke-linecap:round;opacity:.85"/><circle cx="100" cy="100" r="70" style="fill:none;stroke:var(--t);stroke-width:3;opacity:.85"/><circle id="fill" cx="100" cy="100" r="0"/><circle class="prg" id="bar" cx="100" cy="100" r="90"/></svg>
 <div class="ov"><div class="tm" id="tdisp">00:00</div><div class="ph" id="tphase">Listo</div></div></div>
-<div class="ins" id="tins">Elegí una receta en la calculadora y tocá “Iniciar extracción”.</div>
+<div id="dots"></div><div class="ins" id="tins">Elegí una receta en la calculadora y tocá “Iniciar extracción”.</div>
 <div class="ctl"><button class="btn" id="btn-sp">Iniciar</button><button class="btn sec" id="btn-reset">Reiniciar</button><button class="btn sec" id="btn-next">Siguiente</button></div>
 </div></div>
 
@@ -133,7 +151,7 @@ select,input,textarea{border-color:var(--b);border-radius:10px}
 <button class="btn" id="btn-save">Guardar receta</button><button class="btn sec" id="btn-cancel" hidden>Cancelar edición</button></div>
 </div>
 
-<div id="view-history" class="view"><div class="card"><h2>Bitácora</h2>
+<div id="view-history" class="view"><div class="card"><h2>Qué te funciona</h2><div id="stats"></div></div><div class="card"><h2>Bitácora</h2>
 <div id="hist"></div><button class="btn sec" id="btn-clear" style="margin-top:12px">Borrar bitácora</button></div><div class="card"><h2>Copia de seguridad</h2><p class="lbl" style="line-height:1.4">Tus datos viven en este dispositivo. Exportá para copiarlos, o pegá una copia acá para recuperarlos.</p><textarea id="bk" rows="4" placeholder="Acá aparece o se pega la copia"></textarea><div class="ctl" style="margin-top:8px"><button class="btn sec" id="btn-exp">Exportar</button><button class="btn sec" id="btn-imp">Importar</button></div><p class="lbl" id="bk-msg" style="margin-top:8px"></p></div></div>
 
 <script>
@@ -158,6 +176,16 @@ const DEFAULTS=[
 {id:'moka',name:'Cafetera Moka',ratio:10,temp:90,grind:'Fina (más gruesa que espresso)',desc:'Concentrado intenso. Usá agua precalentada en la caldera.',steps:[
 {name:'Calentamiento',duration:180,percent:100,instruction:'Fuego medio-bajo con la tapa abierta.'},
 {name:'Extracción y retiro',duration:45,percent:0,instruction:'Cuando el flujo salga claro o burbujee, retirar del fuego y enfriar la base con agua.'}]},
+{id:'kalita',name:'Kalita Wave',ratio:16,temp:93,grind:'Media (un poco más gruesa que V60)',desc:'Fondo plano: extracción pareja y tolerante a errores de vertido.',steps:[
+{name:'Bloom',duration:40,percent:20,instruction:'Verter el doble del peso del café en agua y mojar todo bien.'},
+{name:'Primer vertido',duration:40,percent:40,instruction:'Verter en espiral lento y constante, sin tocar las paredes.'},
+{name:'Segundo vertido',duration:50,percent:40,instruction:'Completar el agua y dejar que drene por completo.'}]},
+{id:'clever',name:'Clever Dripper',ratio:15,temp:94,grind:'Media (como sal fina)',desc:'Inmersión que se filtra al apoyarlo en la taza. Dulce y limpio.',steps:[
+{name:'Vertido e inmersión',duration:150,percent:100,instruction:'Verter toda el agua con la válvula cerrada, remover y tapar.'},
+{name:'Drenado',duration:60,percent:0,instruction:'Apoyar sobre la taza para que drene y retirar al terminar el goteo.'}]},
+{id:'espresso',name:'Espresso',ratio:2,temp:93,cup:36,cupName:'Shot doble',grind:'Fina (ajustar según el tiempo)',desc:'Ratio 1:2: lo que ves como “En taza” es el peso del espresso, no el agua que entra. Apuntá a 25–30 s.',steps:[
+{name:'Preinfusión',duration:6,percent:0,instruction:'Preinfusión a baja presión, hasta que aparezcan las primeras gotas.'},
+{name:'Extracción',duration:24,percent:100,instruction:'Frená cuando la balanza llegue al peso en taza indicado.'}]},
 {id:'coldbrew',name:'Cold Brew (concentrado)',ratio:8,temp:15,grind:'Gruesa (tipo perdigón)',desc:'Concentrado 1:8. Diluir 1:1 al servir con hielo.',steps:[
 {name:'Mezcla inicial',duration:120,percent:100,instruction:'Mezclar el café grueso con agua fría filtrada y remover bien.'},
 {name:'Infusión en frío',duration:0,percent:0,instruction:'Listo para la heladera: dejar 18 a 24 horas y filtrar con tela o papel.'}]}
@@ -176,11 +204,15 @@ function fillSelect(keep){
  const s=$('method-select');s.innerHTML='';
  methods.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;s.appendChild(o)});
  if(keep&&methods.some(m=>m.id===keep))s.value=keep;
+ renderCards();
  onMethod();
 }
 function onMethod(){
  cur=methods.find(m=>m.id===$('method-select').value)||methods[0];
  $('input-ratio').value=cur.ratio;
+ $('cup-badge').textContent=`${cur.cupName||'Tazas'} (${cur.cup||200} ml)`;
+ $('res-water').parentNode.firstElementChild.textContent=cur.id==='espresso'?'En taza':'Agua';
+ markCards();
  $('standard-desc').innerHTML=`<strong>Molienda:</strong> ${esc(cur.grind)}<br><strong>Temperatura:</strong> ${cur.temp}°C<br><strong>Nota:</strong> ${esc(cur.desc||'—')}`;
  calc();
 }
@@ -189,7 +221,7 @@ function calc(){
  const ratio=parseFloat($('input-ratio').value)||15;
  $('ratio-display').textContent='1 : '+ratio;
  let coffee,water;
- if(mode==='cups'){water=(parseFloat($('input-cups').value)||1)*200;coffee=water/ratio}
+ if(mode==='cups'){water=(parseFloat($('input-cups').value)||1)*(cur.cup||200);coffee=water/ratio}
  else if(mode==='coffee'){coffee=parseFloat($('input-coffee').value)||15;water=coffee*ratio}
  else{water=parseFloat($('input-water').value)||250;coffee=water/ratio}
  last={coffee,water};
@@ -230,20 +262,20 @@ function show(){
  const done=total>0&&sec>=total;
  $('tdisp').textContent=done?'00:00':fmt(Math.max(0,s.end-sec));
  $('tphase').textContent=done?'Finalizado':s.name;
- const pr=total?Math.min(sec/total,1):0;$('bar').style.strokeDashoffset=565.5*(1-pr);$('fill').style.r=(8+70*pr)+'px';
+ const pr=total?Math.min(sec/total,1):0;$('bar').style.strokeDashoffset=565.5*(1-pr);$('fill').style.r=(67*pr)+'px';$('dots').innerHTML=steps.map((x,k)=>`<i class="${k<i?'dn':k===i&&!done?'on':done?'dn':''}"></i>`).join('');
  if(done){$('tins').textContent=finalNote();return}
  const water=s.portion>0?` Agua: ${s.portion} ml (acumulado ${s.target} ml).`:'';
- $('tins').textContent=s.instruction+water;
+ const nx=steps[i+1];$('tins').textContent=s.instruction+water+(nx&&nx.duration>0?` Después: ${nx.name}.`:'');
 }
 function finalNote(){const l=steps[steps.length-1];return l&&l.duration===0?l.instruction:'¡Extracción finalizada! Después anotá tu cata en la Bitácora.'}
 let prevIdx=-1;
 function tick(){
  sec=Math.min(total,Math.floor((Date.now()-t0)/1000));
  const i=stepIndex();
- if(i!==prevIdx&&sec<total){beep(660,.2);prevIdx=i}
+ if(i!==prevIdx&&sec<total){beep(660,.2);try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}prevIdx=i}
  show();
  if(sec>=total){
-  stop();beep(880,.4);setTimeout(()=>beep(880,.4),250);
+  stop();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}beep(880,.4);setTimeout(()=>beep(880,.4),250);
   if(!logged){logHist();logged=true}
  }
 }
@@ -335,7 +367,7 @@ function resetForm(){
  $('steps').innerHTML='';addRow('Bloom',30,20);addRow('Vertido total',150,80);
  $('form-title').textContent='Crear receta propia';$('btn-save').textContent='Guardar receta';$('btn-cancel').hidden=true;
 }
-function updHist(i,k,v){const h=store('bl_hist')||[];if(h[i]){h[i][k]=v;store('bl_hist',h)}}
+function updHist(i,k,v){const h=store('bl_hist')||[];if(h[i]){h[i][k]=v;store('bl_hist',h);renderStats()}}
 function exportData(){
  const t=JSON.stringify({v:1,custom,hist:store('bl_hist')||[]});
  $('bk').value=t;$('bk').select();
@@ -354,31 +386,57 @@ function importData(){
  const h=store('bl_hist')||[];const keys=new Set(h.map(e=>e.d+e.m));
  d.hist.forEach(e=>{
   if(!e||!e.m||keys.has(e.d+e.m))return;
-  h.push({d:String(e.d||''),m:String(e.m),c:String(+e.c||0),w:+e.w||0,t:String(e.t||''),r:Math.min(5,Math.max(0,+e.r||0)),g:String(e.g||''),n:String(e.n||'')});keys.add(e.d+e.m);nh++;
+  h.push({d:String(e.d||''),m:String(e.m),c:String(+e.c||0),w:+e.w||0,t:String(e.t||''),r:Math.min(5,Math.max(0,+e.r||0)),g:String(e.g||''),n:String(e.n||''),b:{n:String(e.b&&e.b.n||''),r:String(e.b&&e.b.r||''),p:String(e.b&&e.b.p||'')},mid:String(e.mid||''),ra:+e.ra||0});keys.add(e.d+e.m);nh++;
  });
  store('bl_custom',custom);store('bl_hist',h.slice(0,100));
- methods=[...DEFAULTS,...custom];fillSelect();renderMethods();renderHist();
+ methods=[...DEFAULTS,...custom];fillSelect();renderMethods();renderHist();renderStats();
  $('bk-msg').textContent=`Importado: ${nc} recetas y ${nh} registros nuevos.`;
+}
+function bean(){return{n:$('b-name').value.trim(),r:$('b-roast').value,p:$('b-proc').value}}
+function loadBean(){const b=store('bl_bean')||{};$('b-name').value=b.n||'';$('b-roast').value=b.r||'';$('b-proc').value=b.p||''}
+['b-name','b-roast','b-proc'].forEach(i=>$(i).onchange=()=>store('bl_bean',bean()));
+function groupAvg(list,fn){const m={};list.forEach(e=>{const k=fn(e);if(!k)return;(m[k]=m[k]||[]).push(e.r)});return Object.entries(m).map(([k,a])=>({k,n:a.length,avg:a.reduce((x,y)=>x+y,0)/a.length})).sort((a,b)=>b.avg-a.avg||b.n-a.n)}
+function renderStats(){
+ const el=$('stats');if(!el)return;
+ const h=(store('bl_hist')||[]).filter(e=>e.r>0);
+ if(h.length<3){el.innerHTML=`<p class="empty">Calificá al menos 3 extracciones para ver qué te funciona mejor. Llevás ${h.length}.</p>`;return}
+ const avg=(h.reduce((a,e)=>a+e.r,0)/h.length).toFixed(1);
+ const cats=[['Mejor receta',e=>e.m,k=>k],['Mejor ratio',e=>e.ra,k=>'1 : '+k],['Mejor tueste',e=>e.b&&e.b.r,k=>k],['Mejor proceso',e=>e.b&&e.b.p,k=>k],['Mejor molienda',e=>(e.g||'').trim().toLowerCase(),k=>k]];
+ el.innerHTML=`<p class="lbl">${h.length} extracciones calificadas · promedio ${avg} ★</p>`+cats.map(([t,fn,f])=>{const g=groupAvg(h,fn)[0];return g?`<div class="item"><div><h4>${esc(t)}</h4><p>${esc(f(g.k))} · ${g.avg.toFixed(1)} ★ en ${g.n} ${g.n===1?'toma':'tomas'}</p></div></div>`:''}).join('')+`<p class="lbl" style="margin-top:8px">Con pocos datos es orientativo: una receta con una sola toma puede ganar por suerte.</p>`;
+}
+function renderCards(){
+ $('mcards').innerHTML=methods.map(m=>`<button class="mc" data-id="${esc(m.id)}"><b>${esc(m.name.replace(/ \(.*\)/,''))}</b><span>1 : ${m.ratio} · ${m.temp}°C</span></button>`).join('');
+ document.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{$('method-select').value=b.dataset.id;onMethod()});
+}
+function markCards(){document.querySelectorAll('.mc').forEach(b=>{const on=b.dataset.id===cur.id;b.classList.toggle('on',on);if(on&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})}
+function repeatBrew(i){
+ const e=(store('bl_hist')||[])[i];if(!e)return;
+ if(e.mid&&methods.some(m=>m.id===e.mid)){$('method-select').value=e.mid;onMethod()}
+ if(e.ra)$('input-ratio').value=e.ra;
+ $('calc-mode').value='coffee';$('input-coffee').value=parseFloat(e.c)||15;toggleMode();
+ if(e.b){$('b-name').value=e.b.n||'';$('b-roast').value=e.b.r||'';$('b-proc').value=e.b.p||'';store('bl_bean',bean())}
+ tab('calc');window.scrollTo(0,0);
 }
 /* Bitácora */
 function logHist(){
  const h=store('bl_hist')||[];
- h.unshift({d:new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}),m:cur.name,c:last.coffee.toFixed(1),w:Math.round(last.water),t:fmt(total),r:0,g:'',n:''});
+ h.unshift({d:new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}),m:cur.name,c:last.coffee.toFixed(1),w:Math.round(last.water),t:fmt(total),r:0,g:'',n:'',b:bean(),mid:cur.id,ra:parseFloat($('input-ratio').value)||cur.ratio});
  store('bl_hist',h.slice(0,100));renderHist();
 }
 function renderHist(){
  const h=store('bl_hist')||[];
- $('hist').innerHTML=h.length?h.map((e,i)=>`<div class="item hi"><h4>${esc(e.m)}</h4><p>${esc(e.d)} · ${esc(e.c)} g / ${esc(e.w)} ml · ${esc(e.t)}</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-i="${i}" data-r="${n}" aria-label="${n} de 5" class="${n<=(e.r||0)?'on':''}">★</button>`).join('')}</div><input class="hf" data-i="${i}" data-k="g" placeholder="Molienda usada (ej. 18 clics)" value="${esc(e.g||'')}"><input class="hf" data-i="${i}" data-k="n" placeholder="Notas de cata (ej. ácido, subir molienda)" value="${esc(e.n||'')}"></div>`).join(''):'<p class="empty">Todavía no hay extracciones. Se guardan solas al terminar el cronómetro.</p>';
+ $('hist').innerHTML=h.length?h.map((e,i)=>`<div class="item hi"><h4>${esc(e.m)}</h4><p>${esc(e.d)} · ${esc(e.c)} g / ${esc(e.w)} ml · ${esc(e.t)}</p>${e.b&&(e.b.n||e.b.r||e.b.p)?`<p>${esc([e.b.n,e.b.r,e.b.p].filter(Boolean).join(' · '))}</p>`:''}<div class="stars">${[1,2,3,4,5].map(n=>`<button data-i="${i}" data-r="${n}" aria-label="${n} de 5" class="${n<=(e.r||0)?'on':''}">★</button>`).join('')}</div><input class="hf" data-i="${i}" data-k="g" placeholder="Molienda usada (ej. 18 clics)" value="${esc(e.g||'')}"><input class="hf" data-i="${i}" data-k="n" placeholder="Notas de cata (ej. ácido, subir molienda)" value="${esc(e.n||'')}"><button class="ok rep" data-i="${i}">Repetir esta extracción</button></div>`).join(''):'<p class="empty">Todavía no hay extracciones. Se guardan solas al terminar el cronómetro.</p>';
  document.querySelectorAll('.stars button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=+b.dataset.r,cur=(store('bl_hist')||[])[i];updHist(i,'r',cur&&cur.r===r?0:r);renderHist()});
  document.querySelectorAll('.hf').forEach(inp=>inp.onchange=()=>updHist(+inp.dataset.i,inp.dataset.k,inp.value));
+ document.querySelectorAll('.rep').forEach(b=>b.onclick=()=>repeatBrew(+b.dataset.i));
 }
-$('btn-clear').onclick=()=>{if(confirm('¿Borrar toda la bitácora?')){store('bl_hist',[]);renderHist()}};
+$('btn-clear').onclick=()=>{if(confirm('¿Borrar toda la bitácora?')){store('bl_hist',[]);renderHist();renderStats()}};
 
 /* Init */
 $('method-select').onchange=onMethod;
 $('calc-mode').onchange=toggleMode;
 ['input-cups','input-coffee','input-water','input-ratio'].forEach(i=>$(i).oninput=calc);
-loadCustom();fillSelect();renderMethods();renderHist();
+loadCustom();fillSelect();renderMethods();renderHist();loadBean();renderStats();
 addRow('Bloom',30,20);addRow('Vertido total',150,80);
 </script>
 <script>
